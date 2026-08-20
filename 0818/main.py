@@ -6,7 +6,8 @@ from catalogo import (
     listar_filmes,
     cadastrar_pacote
 )
-from venda import realizar_venda, exibir_venda
+from vendas import realizar_venda, exibir_venda
+from persistencia import (salvar_filmes, carregar_filmes, salvar_vendas, carregar_vendas )
 
 vingadores = cadastrar_filme(titulo="Vingadores", preco_album=15, preco_pacote=5)
 hulk = cadastrar_filme(titulo="Hulk", preco_album=10, preco_pacote=4)
@@ -36,3 +37,14 @@ pacote6 = cadastrar_pacote(fig2, fig4, fig5)
 
 venda = realizar_venda(vingadores, 1, [pacote1, pacote2, pacote3, pacote4, pacote5, pacote6])
 exibir_venda(venda)
+
+salvar_filmes([vingadores, hulk])
+filmes = carregar_filmes()
+
+for f in filmes:
+    print(f)
+
+salvar_vendas([venda])
+vendas = carregar_vendas()
+for v in vendas:
+    print(v)
