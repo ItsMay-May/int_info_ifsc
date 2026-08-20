@@ -1,5 +1,7 @@
 FIGURINHAS_POR_PACOTE = 3
 
+vendas = []
+
 def calcular_desconto(quantidade_pacotes):
     if quantidade_pacotes > 5:
         return 0.10
@@ -9,7 +11,7 @@ def calcular_desconto(quantidade_pacotes):
         return 0
     
 def realizar_venda(filme, quantidade_albuns, pacotes):
-    quantidade_pacotes = len(pacotes)
+    quantidade_pacotes = pacotes
     total_albuns = quantidade_albuns * filme['preco_album']
     total_pacotes = quantidade_pacotes * filme['preco_pacote']
 
@@ -30,6 +32,9 @@ def realizar_venda(filme, quantidade_albuns, pacotes):
         "valor_desconto": valor_desconto,
         "total_venda": total_venda
     }
+
+
+    vendas.append(venda)
 
     return venda
 

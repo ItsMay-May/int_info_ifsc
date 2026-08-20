@@ -6,45 +6,53 @@ from catalogo import (
     listar_filmes,
     cadastrar_pacote
 )
-from vendas import realizar_venda, exibir_venda
+from vendas import realizar_venda, exibir_venda, vendas
 from persistencia import (salvar_filmes, carregar_filmes, salvar_vendas, carregar_vendas )
 
-vingadores = cadastrar_filme(titulo="Vingadores", preco_album=15, preco_pacote=5)
-hulk = cadastrar_filme(titulo="Hulk", preco_album=10, preco_pacote=4)
+filmes.extend(carregar_filmes())
+vendas.extend(carregar_vendas())
 
-homem_ferro = cadastrar_personagem(filme=vingadores, nome="Homem de ferro")
-xenoman = cadastrar_personagem(filme=vingadores, nome="Xenoman")
-capitao_america_sul = cadastrar_personagem(filme=vingadores, nome="Capitão América do Sul")
-scooby_doo = cadastrar_personagem(filme=vingadores, nome="Scooby Doo")
-lippy = cadastrar_personagem(filme=vingadores, nome="Lippy")
-hardy = cadastrar_personagem(filme=vingadores, nome="Hardy")
+def menu():
+    while (True):
+        print("\n=== Álbum de figurinhas ===")
+        print("1- Listar filmes")
+        print("2- Cadastrar filme")
+        print("3- Realizar venda")
+        print("4- Listar vendas")
+        print("0- Sair")
+        opcao = input("Ecolha uma opção:")
 
-fig1=cadastrar_figurinha(filme=vingadores, numero=1, personagem=homem_ferro)
-fig2=cadastrar_figurinha(filme=vingadores, numero=2, personagem=xenoman)
-fig3=cadastrar_figurinha(filme=vingadores, numero=3, personagem=capitao_america_sul)
-fig4=cadastrar_figurinha(filme=vingadores, numero=4, personagem=scooby_doo)
-fig5=cadastrar_figurinha(filme=vingadores, numero=5, personagem=lippy)
-fig6=cadastrar_figurinha(filme=vingadores, numero=6, personagem=hardy)
+        if opcao == '1':
+            listar_filmes()
+        elif opcao == '2':
+            titulo = input("Título do filme: ")
+            preco_album = float(input('Preço do álbum: '))
+            preco_pacote = float(input("Preço do pacote: "))
+            cadastrar_filme(titulo, preco_album, preco_pacote)
 
-pacote1 = cadastrar_pacote(fig1, fig2, fig3)
-pacote2 = cadastrar_pacote(fig1, fig2, fig4)
-pacote3 = cadastrar_pacote(fig3, fig5, fig6)
-pacote4 = cadastrar_pacote(fig4, fig5, fig6)
-pacote5 = cadastrar_pacote(fig5, fig2, fig6)
-pacote6 = cadastrar_pacote(fig2, fig4, fig5)
+        elif opcao == "3":
+            listar_filmes()
 
-#listar_filmes()
+            numero = int(input("Escolha o filme: ")) - 1
+            if numero < 0 or numero >= len(filmes):
+                print("Filme inválido.")
+                continue
+            filme = filmes[numero]
+            albuns = int(input("Quantidade de álbuns: "))
+            pacotes = int(input("Quantidade de pacotes: "))
 
-venda = realizar_venda(vingadores, 1, [pacote1, pacote2, pacote3, pacote4, pacote5, pacote6])
-exibir_venda(venda)
+            venda = realizar_venda(filme , albuns , pacotes)
 
-salvar_filmes([vingadores, hulk])
-filmes = carregar_filmes()
+            salvar_vendas(vendas)
 
-for f in filmes:
-    print(f)
+        elif opcao == "4":
+            for venda in vendas:
+                exibir_venda(venda)
 
-salvar_vendas([venda])
-vendas = carregar_vendas()
-for v in vendas:
-    print(v)
+        elif opcao == '0':
+            break
+
+        else:
+            print("Opção invalida!")
+            
+menu()
